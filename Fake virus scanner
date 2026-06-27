@@ -1,0 +1,132 @@
+import tkinter as tk
+from tkinter import ttk, messagebox
+import random
+
+root = tk.Tk()
+root.title("Windows Security Scanner")
+root.geometry("700x450")
+root.configure(bg="black")
+root.resizable(False, False)
+
+progress = tk.IntVar()
+
+title = tk.Label(
+    root,
+    text="WINDOWS SECURITY SCANNER",
+    fg="lime",
+    bg="black",
+    font=("Consolas", 20, "bold")
+)
+title.pack(pady=15)
+
+status = tk.Label(
+    root,
+    text="Click START SCAN",
+    fg="white",
+    bg="black",
+    font=("Consolas", 12)
+)
+status.pack()
+
+bar = ttk.Progressbar(
+    root,
+    orient="horizontal",
+    length=500,
+    mode="determinate",
+    maximum=100,
+    variable=progress
+)
+bar.pack(pady=20)
+
+log = tk.Text(
+    root,
+    width=75,
+    height=12,
+    bg="black",
+    fg="lime",
+    font=("Consolas", 10)
+)
+log.pack()
+
+fake_files = [
+    "C:\\Windows\\System32\\kernel.dll",
+    "C:\\Users\\Admin\\Documents\\project.docx",
+    "C:\\Program Files\\Chrome\\chrome.exe",
+    "C:\\Users\\Admin\\Pictures\\photo.jpg",
+    "C:\\Windows\\Temp\\temp001.tmp",
+    "C:\\Users\\Admin\\Downloads\\movie.mp4",
+    "C:\\Windows\\System32\\drivers.sys",
+    "C:\\Program Files\\Microsoft Office\\word.exe"
+]
+
+threats = [
+    "Trojan.Generic",
+    "Backdoor.X",
+    "Worm.AutoRun",
+    "Spyware.Agent",
+    "Ransom.Test"
+]
+
+def scan(i=0):
+    if i < 100:
+        progress.set(i + 1)
+
+        if i % 5 == 0:
+            file = random.choice(fake_files)
+            log.insert(tk.END, f"Scanning: {file}\n")
+            log.see(tk.END)
+
+        status.config(text=f"Scanning... {i+1}%")
+
+        root.after(80, lambda: scan(i + 1))
+
+    else:
+        status.config(text="Scan Complete")
+
+        log.insert(tk.END, "\n========== RESULT ==========\n")
+
+        found = random.randint(2,5)
+
+        for _ in range(found):
+            log.insert(
+                tk.END,
+                f"[!] Threat Detected: {random.choice(threats)}\n"
+            )
+
+        log.insert(tk.END, "\nClick REMOVE THREATS.\n")
+
+        remove_btn.config(state="normal")
+
+def remove():
+    messagebox.showinfo(
+        "Security",
+        "All threats have been removed successfully.\n\n(This is only a simulator.)"
+    )
+
+    log.insert(
+        tk.END,
+        "\nThreats Removed Successfully.\nSystem Protected.\n"
+    )
+
+start_btn = tk.Button(
+    root,
+    text="START SCAN",
+    font=("Arial",12,"bold"),
+    bg="green",
+    fg="white",
+    command=scan
+)
+start_btn.pack(pady=10)
+
+remove_btn = tk.Button(
+    root,
+    text="REMOVE THREATS",
+    font=("Arial",12,"bold"),
+    bg="red",
+    fg="white",
+    command=remove,
+    state="disabled"
+)
+remove_btn.pack()
+
+root.mainloop()                                                                                                                                                         
